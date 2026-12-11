@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juh Tattoo · Agenda de dezembro</title>
+<meta name="description" content="Agende sua sessão de tatuagem com a Juh Tattoo em dezembro.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="./"><img class="brand-logo" src="img/icon-192.png" alt="" width="34" height="34"><span class="brand-name">Juh Tattoo</span></a>
+  <div class="who" id="who"></div>
+</div></nav>
+
+<header class="hero">
+  <img class="hero-logo" src="img/logo-full.png" alt="Logo Juh Tattoo" width="200" height="200">
+  <h1>Agende sua sessão de dezembro</h1>
+  <p>Escolha um dia livre, entre com o seu telefone e garanta o seu horário no estúdio. Cada dia tem uma vaga só.</p>
+</header>
+
+<main class="board">
+  <section class="card cal" aria-labelledby="calt">
+    <div class="cal-head"><h2 id="calt">Dezembro 2026</h2><span id="livres"></span></div>
+    <div class="wd" aria-hidden="true"><div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div></div>
+    <div class="days" id="days"></div>
+    <div class="legend">
+      <span><i style="background:var(--mist);box-shadow:0 0 0 1px rgba(239,227,212,.25)"></i>Livre</span>
+      <span><i style="background:var(--sky)"></i>Selecionado</span>
+      <span><i style="background:rgba(201,168,106,.15);box-shadow:0 0 0 2px var(--pink)"></i>Sua reserva</span>
+      <span><i style="background:var(--line)"></i>Ocupado</span>
+    </div>
+  </section>
+  <aside class="card side" id="side" aria-live="polite"></aside>
+</main>
+<footer><span class="spaced">juh_tatto_</span><br>Horários de Brasília.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="common.js"></script>
+<script src="app.js"></script>
+</body></html>
