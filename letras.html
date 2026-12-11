@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juh Tattoo · Teste de letras</title>
+<meta name="description" content="Digite um nome e veja como ele fica em dezenas de letras de tatuagem.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script&family=Parisienne&family=Allura&family=Alex+Brush&family=Sacramento&family=Pinyon+Script&family=Tangerine&family=Italianno&family=Mrs+Saint+Delafield&family=Monsieur+La+Doulaise&family=Herr+Von+Muellerhoff&family=Mr+De+Haviland&family=Pacifico&family=Satisfy&family=Yellowtail&family=Cookie&family=Kaushan+Script&family=Petit+Formal+Script&family=Rouge+Script&family=Meow+Script&family=Ephesis&family=Birthstone&family=Imperial+Script&family=Corinthia&family=Lavishly+Yours&family=The+Nautigal&family=Ballet&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mea+Culpa&family=MonteCarlo&family=Arizonia&family=Clicker+Script&family=Euphoria+Script&family=Qwigley&family=Style+Script&family=WindSong&family=Water+Brush&family=Lovers+Quarrel&family=Moon+Dance&family=Updock&family=Hurricane&family=Fleur+De+Leah&family=Island+Moments&family=Love+Light&family=Comforter&family=Comforter+Brush&family=Inspiration&family=Luxurious+Script&family=Ms+Madi&family=Babylonica&family=Grey+Qo&family=Caramel&family=Estonia&family=Gwendolyn&family=Bilbo+Swash+Caps&family=Splash&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=UnifrakturCook&family=Pirata+One&family=Grenze+Gotisch&family=Jacquard+24&family=Fruktur&family=New+Rocker&family=Metamorphous&family=Cinzel&family=Cinzel+Decorative&family=Playfair+Display&family=Cormorant+Garamond&family=Abril+Fatface&family=Special+Elite&family=Permanent+Marker&family=Rye&family=Bebas+Neue&family=Monoton&family=Rock+Salt&family=Caveat&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="./"><span class="brand-name">Juh Tattoo</span></a>
+  <div class="who"><a class="btn btn-ghost btn-sm" href="./">Agendar</a></div>
+</div></nav>
+<div class="ceu">
+<header class="hero" style="padding-bottom:20px">
+  <h1>Veja o seu nome na pele</h1>
+  <p>Digite o nome ou a frase e compare as letras. Toque no coração das que você gostar e mostre na sua sessão.</p>
+</header>
+<main class="wrap" style="padding-top:0">
+  <section class="card tools" aria-label="Opções">
+    <div class="field" style="margin:0"><label for="txt">Nome ou frase</label><input id="txt" maxlength="40" autocomplete="off" value="Milenna"></div>
+    <div class="tools-row">
+      <div class="chips" role="radiogroup" aria-label="Estilo" id="cats" style="margin:0">
+        <button type="button" class="chip" role="radio" data-c="all" aria-checked="true">Todas</button>
+        <button type="button" class="chip" role="radio" data-c="c" aria-checked="false">Cursivas</button>
+        <button type="button" class="chip" role="radio" data-c="g" aria-checked="false">Góticas</button>
+        <button type="button" class="chip" role="radio" data-c="o" aria-checked="false">Outras</button>
+        <button type="button" class="chip" role="radio" data-c="fav" aria-checked="false">Favoritas <span id="nfav"></span></button>
+      </div>
+      <label class="size">Tamanho <input type="range" id="tam" min="28" max="96" value="56"></label>
+    </div>
+  </section>
+  <p class="count" id="count"></p>
+  <section class="letras" id="grid" aria-live="polite"></section>
+</main>
+</div>
+<script>window.FONTES=[{"n": "Great Vibes", "c": "c"}, {"n": "Dancing Script", "c": "c"}, {"n": "Parisienne", "c": "c"}, {"n": "Allura", "c": "c"}, {"n": "Alex Brush", "c": "c"}, {"n": "Sacramento", "c": "c"}, {"n": "Pinyon Script", "c": "c"}, {"n": "Tangerine", "c": "c"}, {"n": "Italianno", "c": "c"}, {"n": "Mrs Saint Delafield", "c": "c"}, {"n": "Monsieur La Doulaise", "c": "c"}, {"n": "Herr Von Muellerhoff", "c": "c"}, {"n": "Mr De Haviland", "c": "c"}, {"n": "Pacifico", "c": "c"}, {"n": "Satisfy", "c": "c"}, {"n": "Yellowtail", "c": "c"}, {"n": "Cookie", "c": "c"}, {"n": "Kaushan Script", "c": "c"}, {"n": "Petit Formal Script", "c": "c"}, {"n": "Rouge Script", "c": "c"}, {"n": "Meow Script", "c": "c"}, {"n": "Ephesis", "c": "c"}, {"n": "Birthstone", "c": "c"}, {"n": "Imperial Script", "c": "c"}, {"n": "Corinthia", "c": "c"}, {"n": "Lavishly Yours", "c": "c"}, {"n": "The Nautigal", "c": "c"}, {"n": "Ballet", "c": "c"}, {"n": "Mea Culpa", "c": "c"}, {"n": "MonteCarlo", "c": "c"}, {"n": "Arizonia", "c": "c"}, {"n": "Clicker Script", "c": "c"}, {"n": "Euphoria Script", "c": "c"}, {"n": "Qwigley", "c": "c"}, {"n": "Style Script", "c": "c"}, {"n": "WindSong", "c": "c"}, {"n": "Water Brush", "c": "c"}, {"n": "Lovers Quarrel", "c": "c"}, {"n": "Moon Dance", "c": "c"}, {"n": "Updock", "c": "c"}, {"n": "Hurricane", "c": "c"}, {"n": "Fleur De Leah", "c": "c"}, {"n": "Island Moments", "c": "c"}, {"n": "Love Light", "c": "c"}, {"n": "Comforter", "c": "c"}, {"n": "Comforter Brush", "c": "c"}, {"n": "Inspiration", "c": "c"}, {"n": "Luxurious Script", "c": "c"}, {"n": "Ms Madi", "c": "c"}, {"n": "Babylonica", "c": "c"}, {"n": "Grey Qo", "c": "c"}, {"n": "Caramel", "c": "c"}, {"n": "Estonia", "c": "c"}, {"n": "Gwendolyn", "c": "c"}, {"n": "Bilbo Swash Caps", "c": "c"}, {"n": "Splash", "c": "c"}, {"n": "UnifrakturMaguntia", "c": "g"}, {"n": "UnifrakturCook", "c": "g"}, {"n": "Pirata One", "c": "g"}, {"n": "Grenze Gotisch", "c": "g"}, {"n": "Jacquard 24", "c": "g"}, {"n": "Fruktur", "c": "g"}, {"n": "New Rocker", "c": "g"}, {"n": "Metamorphous", "c": "g"}, {"n": "Cinzel", "c": "o"}, {"n": "Cinzel Decorative", "c": "o"}, {"n": "Playfair Display", "c": "o"}, {"n": "Cormorant Garamond", "c": "o"}, {"n": "Abril Fatface", "c": "o"}, {"n": "Special Elite", "c": "o"}, {"n": "Permanent Marker", "c": "o"}, {"n": "Rye", "c": "o"}, {"n": "Bebas Neue", "c": "o"}, {"n": "Monoton", "c": "o"}, {"n": "Rock Salt", "c": "o"}, {"n": "Caveat", "c": "o"}];</script>
+<script src="letras.js"></script>
+</body></html>

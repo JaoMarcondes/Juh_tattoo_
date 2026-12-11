@@ -171,7 +171,25 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px 32p
 /* ---------- fundo de nuvens (só abaixo do topo) ---------- */
 .ceu{position:relative;isolation:isolate;padding-bottom:1px;min-height:calc(100vh - 61px);min-height:calc(100dvh - 61px)}
 .ceu::before{content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(180deg,rgba(11,10,9,.55) 0%,rgba(11,10,9,.35) 40%,rgba(11,10,9,.7) 100%),url(img/fundo-nuvens.jpg) center top/cover no-repeat}
+  background:linear-gradient(180deg,rgba(11,10,9,.55) 0%,rgba(11,10,9,.35) 40%,rgba(11,10,9,.7) 100%),url(img/fundo-nuvens.jpg) center top/max(100%,1400px) auto repeat-y}
 @media(max-width:700px){.ceu::before{background:linear-gradient(180deg,rgba(11,10,9,.6) 0%,rgba(11,10,9,.4) 40%,rgba(11,10,9,.72) 100%),url(img/fundo-nuvens-mobile.jpg) center top/100% auto repeat-y}}
 .ceu .card{background:rgba(20,18,15,.92)}
 .ceu .hero p{color:var(--ink-2)}
+
+/* ---------- teste de letras ---------- */
+.tools{padding:18px;display:grid;gap:14px;position:sticky;top:70px;z-index:3}
+.tools .field input{font-size:18px;min-height:52px}
+.tools-row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.size{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--body);font-weight:600}
+.size input{accent-color:var(--sky);width:150px}
+.count{color:var(--body);font-size:14px;margin:18px 4px 12px}
+.letras{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.letra{background:rgba(20,18,15,.92);border-radius:16px;box-shadow:var(--ring);display:flex;flex-direction:column;min-height:200px}
+.letra header,.letra footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;font-size:13px;color:var(--body)}
+.letra header b{color:var(--ink);margin-right:4px}
+.letra .tag{padding:3px 8px;border-radius:9999px;background:var(--stone);font-size:11.5px;font-weight:600;white-space:nowrap}
+.amostra{flex:1;display:grid;place-items:center;text-align:center;padding:6px 14px 10px;color:var(--ink);line-height:1.25;overflow-wrap:anywhere}
+.icon{width:44px;height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-size:20px;cursor:pointer}
+.icon.on{color:#e8a0a0;border-color:#e8a0a0}
+@media(max-width:600px){.tools{position:static;padding:14px}.size input{width:120px}}
+@media(max-width:560px){#who>span:first-child{display:none}.who{gap:6px}}
