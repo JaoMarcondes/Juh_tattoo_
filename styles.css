@@ -172,6 +172,6 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px 32p
 .ceu{position:relative;isolation:isolate;padding-bottom:1px;min-height:calc(100vh - 61px);min-height:calc(100dvh - 61px)}
 .ceu::before{content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(180deg,rgba(11,10,9,.55) 0%,rgba(11,10,9,.35) 40%,rgba(11,10,9,.7) 100%),url(img/fundo-nuvens.jpg) center top/cover no-repeat}
-@media(max-width:700px){.ceu::before{background:linear-gradient(180deg,rgba(11,10,9,.6),rgba(11,10,9,.45) 40%,rgba(11,10,9,.75)),url(img/fundo-nuvens-mobile.jpg) center top/cover no-repeat}}
+@media(max-width:700px){.ceu::before{background:linear-gradient(180deg,rgba(11,10,9,.6) 0%,rgba(11,10,9,.4) 40%,rgba(11,10,9,.72) 100%),url(img/fundo-nuvens-mobile.jpg) center top/100% auto repeat-y}}
 .ceu .card{background:rgba(20,18,15,.92)}
 .ceu .hero p{color:var(--ink-2)}
