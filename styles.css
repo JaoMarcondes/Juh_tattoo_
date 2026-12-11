@@ -21,7 +21,7 @@ a{color:var(--sky-ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ---------- topo ---------- */
-.nav{position:sticky;top:0;z-index:5;background:rgba(11,10,9,.78);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--stone)}
+.nav{position:sticky;top:0;z-index:5;background:var(--canvas);border-bottom:1px solid var(--stone)}
 .nav-in{max-width:1180px;margin:0 auto;padding:12px max(4vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
 .brand-mark{width:30px;height:30px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;position:relative;overflow:hidden}
@@ -150,7 +150,7 @@ a{color:var(--sky-ink)}
 .dialog .acts{display:flex;gap:10px;justify-content:flex-end}
 .btn-danger{background:#c2412d;color:#fff}
 .gate{max-width:420px;margin:clamp(32px,8vw,80px) auto;padding:28px}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 32px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px 32px}
 
 /* ---------- Juh Tattoo: marca e tipografia ---------- */
 .brand-logo{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1px rgba(239,227,212,.18)}
@@ -167,3 +167,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 32px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 18px}
 .chip{min-height:40px;padding:0 16px;border-radius:9999px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-weight:600;cursor:pointer}
 .chip[aria-checked=true]{background:var(--sky);border-color:var(--sky);color:var(--on)}
+
+/* ---------- fundo de nuvens (só abaixo do topo) ---------- */
+.ceu{position:relative;isolation:isolate;padding-bottom:1px}
+.ceu::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(11,10,9,.55) 0%,rgba(11,10,9,.35) 40%,rgba(11,10,9,.7) 100%),url(img/fundo-nuvens.jpg) center top/cover no-repeat}
+@media(max-width:700px){.ceu::before{background:linear-gradient(180deg,rgba(11,10,9,.6),rgba(11,10,9,.45) 40%,rgba(11,10,9,.75)),url(img/fundo-nuvens-mobile.jpg) center top/cover no-repeat}}
+.ceu .card{background:rgba(20,18,15,.92)}
+.ceu .hero p{color:var(--ink-2)}
