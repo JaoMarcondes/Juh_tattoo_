@@ -2,7 +2,7 @@
 const A = window.AG, sb = A.sb;
 const daysEl = document.getElementById('days'), side = document.getElementById('side'), who = document.getElementById('who'), livresEl = document.getElementById('livres');
 
-let user = null, admin = false, minha = null, sel = null, aba = 'criar', erroCarga = false, acabou = false;
+let user = null, admin = false, minha = null, sel = null, hora = null, aba = 'criar', erroCarga = false, acabou = false;
 let ocupados = new Set(), bloqueados = new Set();
 
 /* ---------- calendário ---------- */
@@ -11,19 +11,19 @@ function renderCal() {
   let html = '', livres = 0;
   for (let i = 0; i < first; i++) html += '<div aria-hidden="true"></div>';
   for (let d = 1; d <= total; d++) {
-    const h = A.horarioDo(d), k = A.iso(d), isToday = hoje.getFullYear() === A.ANO && hoje.getMonth() === A.MES && hoje.getDate() === d;
+    const k = A.iso(d), abertos = A.abertos(d), livresDia = abertos.filter(h => !ocupados.has(A.chave(k, A.rot(h)))), isToday = hoje.getFullYear() === A.ANO && hoje.getMonth() === A.MES && hoje.getDate() === d;
     let cls = 'day', tag = '', dis = true, aria = `${d} de dezembro`;
     if (minha && minha.dia === k) { cls += ' mine'; tag = 'Sua reserva'; dis = false; aria += ', sua reserva'; }
-    else if (h && !A.passou(d) && bloqueados.has(k)) { cls += ' blocked'; tag = 'Fechado'; aria += ', fechado'; }
-    else if (h && !A.passou(d) && ocupados.has(k)) { cls += ' taken'; tag = 'Ocupado'; aria += ', ocupado'; }
-    else if (h && !A.passou(d)) { cls += ' free'; tag = h.rot.replace(' às ', '–'); dis = false; livres++; aria += `, livre às ${h.rot}`; }
+    else if (abertos.length && bloqueados.has(k)) { cls += ' blocked'; tag = 'Fechado'; aria += ', fechado'; }
+    else if (abertos.length && !livresDia.length) { cls += ' taken'; tag = 'Ocupado'; aria += ', ocupado'; }
+    else if (livresDia.length) { cls += ' free'; tag = livresDia.map(A.rot).join(' · '); dis = false; livres += livresDia.length; aria += `, livre às ${livresDia.map(A.rot).join(' e ')}`; }
     else aria += ', sem horário';
     if (sel === d) cls += ' sel';
     if (isToday) cls += ' today';
     html += `<button class="${cls}" data-d="${d}" ${dis ? 'disabled' : ''} aria-pressed="${sel === d}" aria-label="${aria}"><b>${d}</b>${tag ? `<small>${tag}</small>` : ''}</button>`;
   }
   daysEl.innerHTML = html;
-  livresEl.textContent = livres === 1 ? '1 dia livre' : `${livres} dias livres`;
+  livresEl.textContent = livres === 1 ? '1 horário livre' : `${livres} horários livres`;
 }
 
 /* ---------- topo ---------- */
@@ -34,12 +34,16 @@ function renderWho() {
 }
 
 /* ---------- painel lateral ---------- */
-const regras = `<div class="rules"><div><b>Seg a sex</b>até o dia 23, às 18h</div><div><b>Sábado, 19</b>das 10h às 15h</div><div><b>Domingo, 20</b>das 10h às 11h</div></div>`;
+const regras = `<div class="rules"><div><b>Segunda a sexta</b>até o dia 23, às 18h</div><div><b>Sábado, 19</b>às 10h e às 15h</div><div><b>Domingo, 20</b>às 10h e às 11h</div></div>`;
 
+function livresDe(d) { const k = A.iso(d); return A.abertos(d).filter(h => !ocupados.has(A.chave(k, A.rot(h)))); }
 function slotHtml(d) {
-  const h = A.horarioDo(d);
-  return `<div class="slot"><div class="slot-time">${h.rot}</div><div class="slot-date">${A.sem(d)}<br><b>${d} de dezembro</b></div></div>`;
+  const ls = livresDe(d);
+  if (!hora || !ls.includes(hora)) hora = ls[0] ?? null;
+  const chips = ls.length > 1 ? `<div class="chips" role="radiogroup" aria-label="Horário">${ls.map(h => `<button type="button" role="radio" class="chip" aria-checked="${h === hora}" data-h="${h}">${A.rot(h)}</button>`).join('')}</div>` : '';
+  return `<div class="slot"><div class="slot-time">${hora != null ? A.rot(hora) : '—'}</div><div class="slot-date">${A.sem(d)}<br><b>${d} de dezembro</b></div></div>${chips}`;
 }
+function ligaChips() { side.querySelectorAll('.chip').forEach(c => c.onclick = () => { hora = +c.dataset.h; renderSide(); }); }
 
 function authForm(d) {
   const criar = aba === 'criar';
@@ -48,7 +52,7 @@ function authForm(d) {
     ${criar ? '<div class="field"><label for="nome">Seu nome</label><input id="nome" autocomplete="name" maxlength="80" placeholder="Ex.: Ana Souza…"></div>' : ''}
     <div class="field"><label for="tel">Telefone com DDD</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(19) 99999-9999…"></div>
     <div class="field"><label for="senha">Senha</label><input id="senha" type="password" autocomplete="${criar ? 'new-password' : 'current-password'}" placeholder="${criar ? 'Mínimo de 6 caracteres…' : 'Sua senha…'}"></div>
-    <button class="btn btn-pri btn-block" id="go">${criar ? (d ? `Criar conta e reservar ${d}/12` : 'Criar conta') : (d ? `Entrar e reservar ${d}/12` : 'Entrar')}</button>
+    <button class="btn btn-pri btn-block" id="go">${criar ? (d ? `Criar conta e reservar ${d}/12 às ${A.rot(hora)}` : 'Criar conta') : (d ? `Entrar e reservar ${d}/12 às ${A.rot(hora)}` : 'Entrar')}</button>
     <p class="msg" id="msg"></p>
   </form>`;
 }
@@ -75,16 +79,17 @@ function renderSide() {
   }
 
   if (!user) {
-    side.innerHTML = `<h3>Quase lá</h3><p class="lead">Entre com o seu telefone para garantir este dia.</p>${slotHtml(sel)}${authForm(sel)}`;
-    ligaAuth(sel);
+    side.innerHTML = `<h3>Quase lá</h3><p class="lead">Entre com o seu telefone para garantir este horário.</p>${slotHtml(sel)}${authForm(sel)}`;
+    ligaChips(); ligaAuth(sel);
     return;
   }
 
   const nome = user.user_metadata?.nome || '';
   side.innerHTML = `<h3>Confirmar reserva</h3><p class="lead">Confira o dia e o horário.</p>${slotHtml(sel)}
     <div class="field"><label for="nomeR">Nome na reserva</label><input id="nomeR" autocomplete="name" maxlength="80" value="${A.esc(nome)}" placeholder="Ex.: Ana Souza…"></div>
-    <button class="btn btn-pri btn-block" id="reservar">Reservar ${sel}/12 às ${A.horarioDo(sel).rot}</button><p class="msg" id="msg"></p>`;
-  document.getElementById('reservar').onclick = () => reservar(sel, document.getElementById('nomeR').value.trim());
+    <button class="btn btn-pri btn-block" id="reservar">Reservar ${sel}/12 às ${A.rot(hora)}</button><p class="msg" id="msg"></p>`;
+  ligaChips();
+  document.getElementById('reservar').onclick = () => reservar(sel, hora, document.getElementById('nomeR').value.trim());
 }
 
 function ligaAuth(d) {
@@ -106,27 +111,27 @@ function ligaAuth(d) {
     if (r.error) { go.disabled = false; go.textContent = txt; return erro(A.traduz(r.error)); }
     if (!r.data.session) { go.disabled = false; go.textContent = txt; return erro('Conta criada, mas o login automático está desligado no Supabase. Avise o administrador.'); }
     /* onAuthStateChange cuida do resto; se havia dia escolhido, reserva direto */
-    pendente = d ? { d, nome: nome || r.data.user?.user_metadata?.nome || '' } : null;
+    pendente = d ? { d, h: hora, nome: nome || r.data.user?.user_metadata?.nome || '' } : null;
   });
 }
 let pendente = null;
 
 /* ---------- ações ---------- */
-async function reservar(d, nome) {
+async function reservar(d, h, nome) {
   const msg = document.getElementById('msg'), btn = document.getElementById('reservar');
   if (!nome || nome.length < 2) { if (msg) { msg.className = 'msg err'; msg.textContent = 'Digite o seu nome.'; } return; }
   if (btn) { btn.disabled = true; btn.textContent = 'Reservando…'; }
-  const { error } = await sb.from('agendamentos').insert({ dia: A.iso(d), horario: A.horarioDo(d).rot, nome });
+  const { error } = await sb.from('agendamentos').insert({ dia: A.iso(d), horario: A.rot(h), nome });
   if (error) {
     await carregar(false);
     const t = A.traduz(error);
     if (t === 'dup') {
       if (minha) { A.toast('Você já tem uma reserva.'); return; }
-      sel = null; render(); A.toast('Alguém acabou de reservar esse dia. Escolha outro.'); return;
+      hora = null; if (!livresDe(d).length) sel = null; render(); A.toast('Alguém acabou de reservar esse horário. Escolha outro.'); return;
     }
     render(); const m = document.getElementById('msg'); if (m) { m.className = 'msg err'; m.textContent = t; } return;
   }
-  sel = null; acabou = true; await carregar(false);
+  sel = null; hora = null; acabou = true; await carregar(false);
 }
 
 async function cancelar() {
@@ -147,7 +152,7 @@ async function carregar(mostrar = true) {
       if (error) throw error; minha = data;
     }
   } catch (e) { erroCarga = true; }
-  if (sel && (ocupados.has(A.iso(sel)) || bloqueados.has(A.iso(sel)))) sel = null;
+  if (sel && (!livresDe(sel).length || bloqueados.has(A.iso(sel)))) sel = null;
   render();
 }
 
@@ -157,7 +162,7 @@ daysEl.addEventListener('click', e => {
   const b = e.target.closest('.day:not([disabled])'); if (!b) return;
   const d = +b.dataset.d;
   if (minha) { if (A.iso(d) !== minha.dia) A.toast('Você já tem uma reserva. Cancele para escolher outro dia.'); return; }
-  sel = sel === d ? null : d; acabou = false; render();
+  sel = sel === d ? null : d; hora = null; acabou = false; render();
   if (sel && innerWidth <= 900) side.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 });
 
@@ -169,7 +174,7 @@ sb.auth.onAuthStateChange((_ev, session) => {
     admin = false;
     if (user) { const r = await sb.rpc('is_admin'); admin = !r.error && r.data === true; }
     await carregar(false);
-    if (user && pendente && !minha) { const p = pendente; pendente = null; await reservar(p.d, p.nome); }
+    if (user && pendente && !minha) { const p = pendente; pendente = null; await reservar(p.d, p.h, p.nome); }
     pendente = null;
   }, 0);
 });

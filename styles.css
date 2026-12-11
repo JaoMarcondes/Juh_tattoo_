@@ -110,7 +110,7 @@ a{color:var(--sky-ink)}
 .msg.err{color:#ff9c8a}
 .rules{margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--stone);display:grid;gap:10px;font-size:14px;color:var(--body)}
 .rules div{display:flex;gap:10px;align-items:baseline}
-.rules b{color:var(--ink);font-weight:600;min-width:7.2em}
+.rules b{color:var(--ink);font-weight:600;min-width:8.6em}
 .done{text-align:center;padding:6px 0}
 .check{width:56px;height:56px;border-radius:50%;background:var(--mint);color:var(--on);display:grid;place-items:center;margin:0 auto 14px;font-size:26px;animation:pop .35s cubic-bezier(.3,1.6,.6,1)}
 @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
@@ -164,3 +164,6 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 32px}
 .spaced{letter-spacing:.28em;text-transform:lowercase;font-family:var(--serif);font-size:15px;color:var(--body)}
 .hero .rule{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:4px}
 .hero .rule::before,.hero .rule::after{content:"";height:1px;width:min(80px,12vw);background:var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 18px}
+.chip{min-height:40px;padding:0 16px;border-radius:9999px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-weight:600;cursor:pointer}
+.chip[aria-checked=true]{background:var(--sky);border-color:var(--sky);color:var(--on)}

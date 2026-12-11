@@ -7,15 +7,19 @@ window.AG = (() => {
 
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  /* Regras: seg a sex até o dia 23, às 18h; sábado 19 das 10h às 15h; domingo 20 das 10h às 11h */
-  function horarioDo(d) {
-    if (d === 19) return { rot: '10h às 15h', fim: 15 };
-    if (d === 20) return { rot: '10h às 11h', fim: 11 };
+  /* Regras: seg a sex até o dia 23, às 18h; sábado 19 às 10h e às 15h; domingo 20 às 10h e às 11h.
+     Cada horário é uma vaga. */
+  function horarios(d) {
+    if (d === 19) return [10, 15];
+    if (d === 20) return [10, 11];
     const s = new Date(ANO, MES, d).getDay();
-    if (s >= 1 && s <= 5 && d <= 23) return { rot: '18h', fim: 18 };
-    return null;
+    if (s >= 1 && s <= 5 && d <= 23) return [18];
+    return [];
   }
-  const passou = d => { const h = horarioDo(d); return new Date() >= new Date(ANO, MES, d, h ? h.fim : 0); };
+  const rot = h => h + 'h';
+  const passouHora = (d, h) => new Date() >= new Date(ANO, MES, d, h);
+  const abertos = d => horarios(d).filter(h => !passouHora(d, h));
+  const chave = (dia, horario) => dia + '|' + horario;
   const iso = d => `${ANO}-12-${String(d).padStart(2, '0')}`;
   const diaDe = s => +String(s).slice(8, 10);
   const semana = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
@@ -39,11 +43,15 @@ window.AG = (() => {
   function traduz(err) {
     const m = (err?.message || '').toLowerCase();
     if (m.includes('invalid login')) return 'Telefone ou senha incorretos.';
+    if (m.includes('rate limit') || err?.status === 429) return 'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.';
+    if (m.includes('signups not allowed') || m.includes('signup is disabled')) return 'Cadastro desligado no Supabase. Avise o administrador.';
+    if (m.includes('invalid') && m.includes('email')) return 'O Supabase recusou o cadastro (e-mail interno inválido). Avise o administrador.';
+    if (m.includes('not confirmed')) return 'Essa conta foi criada antes da liberação do login. Avise o administrador para apagar e crie de novo.';
     if (m.includes('already registered') || m.includes('already been registered')) return 'Esse telefone já tem conta. Entre com a sua senha.';
     if (m.includes('password')) return 'A senha precisa ter pelo menos 6 caracteres.';
     if (m.includes('duplicate') || err?.code === '23505') return 'dup';
     if (m.includes('fetch') || m.includes('network')) return 'Sem conexão. Confira a internet e tente de novo.';
-    return 'Algo deu errado. Tente de novo.';
+    return 'Algo deu errado: ' + (err?.message || 'erro desconhecido') + '.';
   }
 
   function toast(t) {
@@ -64,13 +72,13 @@ window.AG = (() => {
   }
 
   async function ocupadosEBloqueados() {
-    const [a, b] = await Promise.all([sb.rpc('dias_ocupados'), sb.from('dias_bloqueados').select('dia')]);
+    const [a, b] = await Promise.all([sb.rpc('horarios_ocupados'), sb.from('dias_bloqueados').select('dia')]);
     if (a.error) throw a.error; if (b.error) throw b.error;
     return {
-      ocupados: new Set((a.data || []).map(x => typeof x === 'string' ? x : Object.values(x)[0])),
+      ocupados: new Set((a.data || []).map(x => chave(x.dia, x.horario))),
       bloqueados: new Set((b.data || []).map(x => x.dia)),
     };
   }
 
-  return { sb, ANO, MES, horarioDo, passou, iso, diaDe, sem, semCurta, digitos, mascara, bonito, emailDe, telDoUser, esc, traduz, toast, confirmar, ocupadosEBloqueados };
+  return { sb, ANO, MES, horarios, rot, passouHora, abertos, chave, iso, diaDe, sem, semCurta, digitos, mascara, bonito, emailDe, telDoUser, esc, traduz, toast, confirmar, ocupadosEBloqueados };
 })();

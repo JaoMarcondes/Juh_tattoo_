@@ -26,9 +26,9 @@ function gate(msgTxt = '') {
 function painel() {
   who.innerHTML = `<span>${A.esc(A.bonito(A.telDoUser(user)))}</span><a class="btn btn-ghost btn-sm" href="./">Ver agenda</a><button class="btn btn-ghost btn-sm" id="sair">Sair</button>`;
   document.getElementById('sair').onclick = () => sb.auth.signOut();
-  const dias = []; for (let d = 1; d <= 31; d++) if (A.horarioDo(d) && !A.passou(d)) dias.push(d);
-  const ocup = new Set(reservas.map(r => r.dia));
-  const livres = dias.filter(d => !ocup.has(A.iso(d)) && !bloqueados.has(A.iso(d))).length;
+  const dias = []; for (let d = 1; d <= 31; d++) if (A.abertos(d).length) dias.push(d);
+  const ocup = new Set(reservas.map(r => r.dia)), tom = new Set(reservas.map(r => A.chave(r.dia, r.horario)));
+  const livres = dias.filter(d => !bloqueados.has(A.iso(d))).reduce((n, d) => n + A.abertos(d).filter(h => !tom.has(A.chave(A.iso(d), A.rot(h)))).length, 0);
 
   const lista = reservas.length ? reservas.map(r => { const d = A.diaDe(r.dia); return `
     <div class="row"><div class="date-chip"><div><b>${d}</b><small>${A.semCurta(d)}</small></div></div>
@@ -41,7 +41,7 @@ function painel() {
 
   app.innerHTML = `<div class="wrap">
     <div class="page-title"><div><h1>Reservas de dezembro</h1><p>Veja quem marcou, cancele reservas e feche dias da agenda.</p></div><button class="btn btn-ghost" id="atualizar">Atualizar</button></div>
-    <div class="stats"><div class="stat"><b>${reservas.length}</b><span>reservas</span></div><div class="stat"><b>${livres}</b><span>dias livres</span></div><div class="stat"><b>${[...bloqueados].length}</b><span>dias fechados</span></div></div>
+    <div class="stats"><div class="stat"><b>${reservas.length}</b><span>reservas</span></div><div class="stat"><b>${livres}</b><span>horários livres</span></div><div class="stat"><b>${[...bloqueados].length}</b><span>dias fechados</span></div></div>
     <div class="admin-grid">
       <section class="card list" aria-labelledby="t1"><div style="padding:12px 12px 4px"><h2 class="sec-title" id="t1">Reservas</h2><p class="sec-sub">Em ordem de data. Toque no telefone para abrir o WhatsApp.</p></div>${lista}</section>
       <section class="card cal" aria-labelledby="t2"><h2 class="sec-title" id="t2">Abrir e fechar dias</h2><p class="sec-sub">Toque em um dia para fechar ou reabrir. Dias reservados não podem ser fechados: cancele a reserva antes.</p>
