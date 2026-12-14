@@ -12,13 +12,14 @@
 </head><body>
 <nav class="nav"><div class="nav-in">
   <a class="brand" href="./"><span class="brand-name">Juh Tattoo</span></a>
-  <div class="who"><a class="btn btn-ghost btn-sm" href="letras.html">Testar letras</a><span id="who" style="display:contents"></span></div>
+  <div class="who"><a class="btn btn-ghost btn-sm nav-extra" href="trabalhos.html">Meu trabalho</a><a class="btn btn-ghost btn-sm nav-extra" href="letras.html">Testar letras</a><span id="who" style="display:contents"></span></div>
 </div></nav>
 
 <div class="ceu">
 <header class="hero">
   <h1>Agende sua sessão de dezembro</h1>
   <p>Escolha um dia livre, entre com o seu telefone e garanta o seu horário no estúdio. Cada horário tem uma vaga só.</p>
+  <div class="cta-row so-mobile"><a class="btn btn-ghost" href="trabalhos.html">Meu trabalho</a><a class="btn btn-ghost" href="letras.html">Testar letras</a></div>
 </header>
 
 <main class="board">
@@ -35,9 +36,14 @@
   </section>
   <aside class="card side" id="side" aria-live="polite"></aside>
 </main>
+<section class="refs-sec" aria-labelledby="reft">
+  <div class="refs-head"><div><h2 id="reft">Referências</h2><p>Ideias para a sua próxima tattoo. Toque em um desenho para ver maior.</p></div><a class="btn btn-ghost btn-sm" href="trabalhos.html">Ver meu trabalho</a></div>
+  <div class="refs-row" id="refs"></div>
+</section>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script src="common.js"></script>
 <script src="app.js"></script>
+<script src="refs.js"></script>
 </body></html>
