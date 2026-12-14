@@ -1,9 +1,9 @@
 {
 const T = window.TRABALHOS, gal = document.getElementById('gal'), lb = document.getElementById('lb'), img = document.getElementById('lbi'), cap = document.getElementById('lbc');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-gal.innerHTML = T.map((t, i) => `<button class="foto" data-i="${i}" aria-label="Ver ${esc(t.t)} ampliada"><img src="img/trabalhos/${t.f}-mini.jpg" alt="${esc(t.t)}, ${esc(t.d)}" loading="lazy" width="640" height="640"><span><b>${esc(t.t)}</b>${esc(t.d)}</span></button>`).join('');
+gal.innerHTML = T.map((t, i) => `<button class="foto" data-i="${i}" aria-label="Ver ${esc(t.t)} ampliada"><img src="img/trabalhos/${t.f}-mini.jpg" alt="${esc(t.t)}, ${esc(t.d)}" loading="lazy" width="640" height="640"></button>`).join('');
 let atual = 0, voltar = null;
-function mostra(i) { atual = (i + T.length) % T.length; const t = T[atual]; img.src = `img/trabalhos/${t.f}.jpg`; img.alt = `${t.t}, ${t.d}`; cap.innerHTML = `<b>${esc(t.t)}</b> ${esc(t.d)} <span>${atual + 1} de ${T.length}</span>`; }
+function mostra(i) { atual = (i + T.length) % T.length; const t = T[atual]; img.src = `img/trabalhos/${t.f}.jpg`; img.alt = `${t.t}, ${t.d}`; cap.innerHTML = `<span>${atual + 1} de ${T.length}</span>`; }
 function abre(i) { voltar = document.activeElement; mostra(i); lb.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('lbx').focus(); }
 function fecha() { lb.hidden = true; document.body.style.overflow = ''; voltar?.focus(); }
 gal.addEventListener('click', e => { const b = e.target.closest('.foto'); if (b) abre(+b.dataset.i); });
