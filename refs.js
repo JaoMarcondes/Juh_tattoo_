@@ -1,33 +1,48 @@
 {
 const R = [
-  { t: 'Estrelas', f: '01' },
-  { t: 'Tartaruga', f: '02' },
-  { t: 'Dragão', f: '03' },
-  { t: 'Dragão, sol e lua', f: '04' },
-  { t: 'Guepardo', f: '05' },
-  { t: 'Raposa com arabescos', f: '06' },
-  { t: 'Dragão de fogo', f: '07' },
-  { t: 'Dragãozinho', f: '08' },
-  { t: 'Gatinho preto', f: '09' },
-  { t: 'Gatinho em pé', f: '10' },
-  { t: 'Três dragões', f: '11' },
-  { t: 'Gatinhos fada', f: '12' },
-  { t: 'Dragões e estrelas', f: '13' },
-  { t: 'Sol e lua com arabescos', f: '14' },
-  { t: 'Sol e lua em nanquim', f: '15' },
-  { t: 'Gatos no sol e na lua', f: '16' },
-  { t: 'Sol e lua entrelaçados', f: '17' },
+  { t: 'Dragão em linha fina', f: '01' },
+  { t: 'Fuligens no varal de estrelas', f: '02' },
+  { t: 'ART espelhado', f: '03' },
+  { t: 'Sol em traço', f: '04' },
+  { t: 'Sol preenchido', f: '05' },
+  { t: 'Serpente e lua', f: '06' },
+  { t: 'Ramos delicados', f: '07' },
+  { t: 'Estrelas pendentes', f: '08' },
+  { t: 'Ornamental com lua', f: '09' },
+  { t: 'Lírio', f: '10' },
+  { t: 'Concha', f: '11' },
+  { t: 'Tartaruguinhas', f: '12' },
+  { t: 'Libélula', f: '13' },
+  { t: 'Sol, lua e onda', f: '14' },
+  { t: 'Dragão de cauda vermelha', f: '15' },
+  { t: 'Libélula com estrela', f: '16' },
+  { t: 'Estrela-do-mar', f: '17' },
+  { t: 'Fuligens com estrelas', f: '18' },
+  { t: 'Hibisco', f: '19' },
+  { t: 'Meia flor de lótus', f: '20' },
+  { t: 'Lírio com ramos', f: '21' },
+  { t: 'Lírio-do-vale', f: '22' },
+  { t: 'Mariposa pontilhada', f: '23' },
+  { t: 'Florzinha sorridente', f: '24' },
+  { t: 'Coração anatômico', f: '25' },
+  { t: 'Cogumelo', f: '26' },
+  { t: 'Água-viva com estrela', f: '27' },
+  { t: 'Intensa', f: '28' },
+  { t: 'Tulipa', f: '29' },
+  { t: 'Abelha', f: '30' },
+  { t: 'Máscara pontilhada', f: '31' },
+  { t: 'Amor', f: '32' },
 ];
 const box = document.getElementById('refs');
 if (box) {
-  box.innerHTML = R.map((r, i) => `<button class="ref" data-i="${i}" aria-label="Ver ${r.t} ampliada"><span class="ref-art"><img src="img/referencias/${r.f}.png" alt="${r.t}, desenho em linha fina" loading="lazy"></span><span class="ref-t">${r.t}</span></button>`).join('');
+  box.innerHTML = R.map((r, i) => `<button class="ref" data-i="${i}" aria-label="Ver ${r.t} ampliada"><span class="ref-art"><img src="img/referencias/${r.f}.png" alt="${r.t}, desenho em linha fina" loading="lazy"></span></button>`).join('');
   const lb = document.createElement('div');
   lb.className = 'lb lb-ref'; lb.hidden = true; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Referência ampliada');
   lb.innerHTML = '<button class="lb-x" aria-label="Fechar">×</button><button class="lb-nav lb-prev" aria-label="Anterior">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="lb-nav lb-next" aria-label="Próxima">›</button>';
   document.body.appendChild(lb);
   const img = lb.querySelector('img'), cap = lb.querySelector('figcaption');
   let atual = 0, voltar = null;
-  const mostra = i => { atual = (i + R.length) % R.length; img.src = `img/referencias/${R[atual].f}.png`; img.alt = R[atual].t; cap.innerHTML = `<b>${R[atual].t}</b><span>${atual + 1} de ${R.length}</span>`; };
+  const mostra = i => { atual = (i + R.length) % R.length; img.src = `img/referencias/${R[atual].f}.png`; img.alt = R[atual].t; cap.innerHTML = `<span>${atual + 1} de ${R.length}</span>`; };
   const abre = i => { voltar = document.activeElement; mostra(i); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.lb-x').focus(); };
   const fecha = () => { lb.hidden = true; document.body.style.overflow = ''; voltar?.focus(); };
   box.addEventListener('click', e => { const b = e.target.closest('.ref'); if (b) abre(+b.dataset.i); });

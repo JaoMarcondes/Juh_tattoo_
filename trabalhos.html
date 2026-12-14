@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Juh Tattoo · Meu trabalho</title>
-<meta name="claude:search" content="Galeria de tatuagens feitas pela Juh Tattoo, em fine line e pontilhismo: flores, borboletas, lettering e dragão. Fotos em grade que abrem ampliadas, sobre fundo escuro com nuvens orientais.">
+<meta name="claude:search" content="Página de trabalhos da Juh Tattoo no formato de perfil do Instagram: avatar redondo, nome de usuário, bio, grade de fotos quadradas que abrem como post. Tema escuro com nuvens orientais.">
 <meta name="description" content="Tatuagens feitas pela Juh Tattoo: fine line, pontilhismo, flores e lettering.">
 <meta name="theme-color" content="#0b0a09">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
@@ -15,21 +15,24 @@
   <a class="brand" href="./"><span class="brand-name">Juh Tattoo</span></a>
   <div class="who"><a class="btn btn-ghost btn-sm" href="./">Agendar</a></div>
 </div></nav>
-<div class="ceu">
-<header class="hero" style="padding-bottom:24px">
-  <h1>Meu trabalho</h1>
-  <p>Algumas tatuagens que já fiz. Toque em uma foto para ver maior.</p>
-</header>
-<main class="wrap" style="padding-top:0">
-  <section class="galeria" id="gal" aria-label="Tatuagens"></section>
+<div class="ceu ig-page">
+<main class="ig">
+  <header class="ig-top">
+    <h1 class="ig-logo"><img src="img/logo-juhtattoo.png" alt="Juh Tattoo" width="1100" height="505"></h1>
+    <p class="ig-lead">Tatuagens delicadas em fine line e pontilhismo.</p>
+    <p class="ig-sub">Escolha uma ideia, toque na foto para ver de perto e agende a sua sessão.</p>
+    <div class="ig-actions"><a class="btn btn-pri" href="./">Agendar horário</a><a class="btn btn-ghost" href="https://www.instagram.com/juh_tattoo_/" target="_blank" rel="noopener">Ver no Instagram</a></div>
+  </header>
+  <div class="ig-tabs" role="tablist"><span class="on" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg>Posts</span></div>
+  <section class="ig-grid" id="gal" aria-label="Tatuagens"></section>
 </main>
 </div>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
-  <button class="lb-x" id="lbx" aria-label="Fechar">×</button>
-  <button class="lb-nav lb-prev" id="lbp" aria-label="Foto anterior">‹</button>
-  <figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure>
-  <button class="lb-nav lb-next" id="lbn" aria-label="Próxima foto">›</button>
+<div class="ig-modal" id="post" role="dialog" aria-modal="true" aria-label="Post" hidden>
+  <article class="ig-post">
+    <header><img src="img/icon-192.png" alt="" width="32" height="32"><b>juh_tattoo_</b><button class="ig-x" id="px" aria-label="Fechar">×</button></header>
+    <div class="ig-media"><img id="pi" alt=""><button class="ig-nav ig-prev" id="pp" aria-label="Post anterior">‹</button><button class="ig-nav ig-next" id="pn" aria-label="Próximo post">›</button><span class="ig-heart-pop" id="pop" aria-hidden="true">♥</span></div>
+    <footer><button class="ig-like" id="like" aria-pressed="false" aria-label="Curtir">♡</button><a class="btn btn-pri btn-sm" href="./">Quero uma assim</a><span class="ig-count" id="pc"></span></footer>
+  </article>
 </div>
-<script>window.TRABALHOS=[{"t": "Flor de lótus", "d": "Pontilhismo, entre os seios", "f": "01"}, {"t": "Lírio e borboleta", "d": "Fine line, braço", "f": "02"}, {"t": "Lírios", "d": "Pontilhismo, antebraço", "f": "03"}, {"t": "Escorpião", "d": "Fine line, braço", "f": "04"}, {"t": "Borboleta", "d": "Ornamental, peito", "f": "05"}, {"t": "Tudo passa", "d": "Lettering, clavícula", "f": "06"}, {"t": "Dragão e estrelas", "d": "Pontilhismo, braço", "f": "07"}, {"t": "Nossa Senhora", "d": "Fine line, braço", "f": "08"}, {"t": "Borboleta e lótus", "d": "Pontilhismo, antebraço", "f": "09"}, {"t": "Lírios", "d": "Fine line, mão e punho", "f": "10"}, {"t": "Lírios", "d": "Pontilhismo, braço", "f": "11"}, {"t": "Ramos", "d": "Pontilhismo, clavícula", "f": "12"}];</script>
 <script src="trabalhos.js"></script>
 </body></html>
